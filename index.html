@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Surprise for Ritesh 🎉</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fdf6f0 url('https://image.slidesdocs.com/responsive-images/background/marketing-light-beautiful-celebrate-white-birthday-powerpoint-background_0252cf6308__960_540.jpg?auto=format&fit=crop&w=900&q=50') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.6);
+      padding: 22px 18px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+    h1 { font-size: 1.9rem; }
+    h2 { font-size: 1.3rem; }
+    p { font-size: 1rem; line-height: 1.5; }
+    button {
+      background: #ffcc70;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 70%;
+    }
+    .balloons span {
+      font-size: 2.2rem;
+      cursor: pointer;
+      margin: 8px;
+      display: inline-block;
+      animation: float 2s infinite ease-in-out;
+    }
+    img { max-width: 100%; height: auto; border-radius: 20px; margin: 15px 0; }
+    input {
+      padding: 10px;
+      border-radius: 12px;
+      border: none;
+      width: 100%;
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+    .hidden { display: none; }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+/* Elegant floating confetti */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 12px;
+  background-color: red;
+  top: -20px;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 3px;
+  animation: floatConfetti linear forwards;
+}
+
+@keyframes floatConfetti {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: translateY(25vh) rotate(90deg) scale(1.2);
+  }
+  50% {
+    transform: translateY(50vh) rotate(180deg) scale(0.8);
+  }
+  75% {
+    transform: translateY(75vh) rotate(270deg) scale(1.1);
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg) scale(1);
+    opacity: 0;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Screen 1 -->
+    <div id="screen1">
+      <h1>Hey Ritela </h1>
+      <p>Click all the balloons to unlock your birthday surprise 🎈</p>
+      <div class="balloons">
+        <span onclick="pop(this)">🎈</span>
+        <span onclick="pop(this)">🎈</span>
+        <span onclick="pop(this)">🎈</span>
+      </div>
+    </div>
+
+    <!-- Screen 2 -->
+    <div id="screen2" class="hidden">
+      <h2>Almost there 😄</h2>
+      <p>Answer these fun questions</p>
+
+      <p style="margin-bottom:5px; text-align:left;">1. What day is it today?</p>
+      <input id="q1" placeholder="event" style="display:block; margin-bottom:15px; width:300px;" />
+
+      <p style="margin-bottom:5px; text-align:left;">2. Who is the birthday star? ⭐</p>
+      <input id="q2" placeholder="someone name" style="display:block; margin-bottom:15px; width:300px;" />
+
+      <p style="margin-bottom:5px; text-align:left;">3. Are you awesome? 😜 (yes/no)</p>
+      <input id="q3" placeholder="Your answer" style="display:block; margin-bottom:15px; width:300px;"/>
+
+      <div id="hints" class="hidden" style="background:#fff3cd;color:#856404;padding:12px;border-radius:12px;margin-top:15px;text-align:left;">
+        <strong>💡 Hints</strong>
+        <ul style="padding-left:18px;">
+          <li>Q1: Today is a very special day 🎂</li>
+          <li>Q2: Look in the mirror 😄</li>
+          <li>Q3: Of course, you are! ❤️</li>
+          <li>After hints also not able to find answer, "SHIT !!"</li>
+          <li>For Answer please contact sakshi patel</li>
+        </ul>
+      </div>
+
+      <button onclick="checkAnswers()">Unlock Surprise 🎁</button>
+      <P>NOTE : all answer in lowcase only</P>
+    </div>
+
+    <!-- Screen 3 -->
+    <div id="screen3" class="hidden">
+      <h1>Happy Birthday Ritesh 🎉</h1>
+      <img src="ritesh.png" alt="Ritesh Photo" />
+      <p>You are truly special and make the world brighter just by being you 💫. Stay happy, healthy and positive .</p>
+      <h2>⏳ Countdown to Your Next Birthday</h2>
+      <p id="countdown"></p>
+      <p><strong>Always cheering for you 💖</strong></p>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="https://cdn.pixabay.com/audio/2022/03/15/audio_3b6c5b6f87.mp3"></audio>
+
+  <script>
+    let popped = 0;
+    let attempts = 0;
+
+    function pop(el) {
+      if (el.innerHTML !== '💥') {
+        el.innerHTML = '💥';
+        popped++;
+        if (popped === 3) {
+          document.getElementById('screen1').classList.add('hidden');
+          document.getElementById('screen2').classList.remove('hidden');
+        }
+      }
+    }
+
+    function checkAnswers() {
+      attempts++;
+      const q1 = document.getElementById('q1').value.toLowerCase();
+      const q2 = document.getElementById('q2').value.toLowerCase();
+      const q3 = document.getElementById('q3').value.toLowerCase();
+
+      if (q1.includes('birthday') && q2.includes('ritesh') && q3.includes('yes')) {
+        document.getElementById('screen2').classList.add('hidden');
+        document.getElementById('screen3').classList.remove('hidden');
+        startCountdown();
+        playMusic();
+        launchConfetti();
+      } else {
+        if (attempts === 2) {
+          document.getElementById('hints').classList.remove('hidden');
+        }
+        alert('Oops 😄 Try again!');
+      }
+    } 
+
+    function startCountdown() {
+      const birthday = (() => {
+        const now = new Date();
+        let year = now.getFullYear();
+        const target = new Date(year, 11, 26); // 26 Dec
+        if (now > target) year += 1;
+        return new Date(year, 11, 26);
+      })();
+
+      setInterval(() => {
+        const now = new Date();
+        const diff = birthday - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+        document.getElementById('countdown').innerText = `${days} days ${hours} hrs ${minutes} min ${seconds} sec`;
+      }, 1000);
+    }
+
+    function playMusic() {
+      document.getElementById('bgMusic').play();
+    }
+
+function launchConfetti() {
+  const confettiCount = 120;
+
+  for (let i = 0; i < confettiCount; i++) {
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+
+    // Random horizontal position
+    confetti.style.left = Math.random() * window.innerWidth + "px";
+
+    // Random color
+    confetti.style.backgroundColor = `hsl(${Math.random()*360}, 80%, 60%)`;
+
+    // Random animation duration and delay
+    const duration = 2 + Math.random() * 1; // 4-7 seconds
+    const delay = Math.random() * 1; // 0-1 second
+    confetti.style.animationDuration = duration + "s";
+    confetti.style.animationDelay = delay + "s";
+
+    document.body.appendChild(confetti);
+
+    // Remove confetti after animation
+    confetti.addEventListener("animationend", () => confetti.remove());
+  }
+}
+
+  </script>
+</body>
+</html>
